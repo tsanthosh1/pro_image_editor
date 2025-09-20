@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:example/shared/widgets/solid_color_painter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -33,13 +34,13 @@ class _MovableBackgroundImageExampleState
   double _transparentAspectRatio = -1;
 
   final String _imageUrl =
-      'https://picsum.photos/id/${Random().nextInt(200)}/2000';
+       'https://picsum.photos/400/700';
 
   /// Better sense of scale when we start with a large number
   final double _initScale = 20;
 
   /// set the aspect ratio from your image.
-  final double _imgRatio = 1;
+  final double _imgRatio = 0.57;
 
   final _bottomTextStyle = const TextStyle(fontSize: 10.0, color: Colors.white);
 
@@ -243,9 +244,8 @@ class _MovableBackgroundImageExampleState
     return LayoutBuilder(builder: (context, constraints) {
       return CustomPaint(
         size: Size(constraints.maxWidth, constraints.maxHeight),
-        painter: const PixelTransparentPainter(
-          primary: Colors.white,
-          secondary: Color(0xFFE2E2E2),
+        painter: const SolidColorPainter(
+          color: Colors.white
         ),
         child: ProImageEditor.memory(
           _transparentBytes!,

@@ -181,6 +181,22 @@ class ExtendedInteractiveViewerState extends State<ExtendedInteractiveViewer> {
     );
   }
 
+  /// Zoom in by a given factor (default is 1.2)
+  void zoomIn({double factor = 1.2}) {
+    final current = _transformCtrl.value;
+    final zoom = Matrix4.identity()..scale(factor);
+    _transformCtrl.value = zoom.multiplied(current);
+    setState(() {});
+  }
+
+  /// Zoom out by a given factor (default is 0.8)
+  void zoomOut({double factor = 0.8}) {
+    final current = _transformCtrl.value;
+    final zoom = Matrix4.identity()..scale(factor);
+    _transformCtrl.value = zoom.multiplied(current);
+    setState(() {});
+  }
+  
   @override
   Widget build(BuildContext context) {
     if (!widget.enableZoom) return widget.child;

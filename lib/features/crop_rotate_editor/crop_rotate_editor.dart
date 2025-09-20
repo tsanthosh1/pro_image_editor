@@ -2357,10 +2357,11 @@ class CropRotateEditorState extends State<CropRotateEditor>
 
   Widget _screenshotWidget(TransformConfigs transformC) {
     Size size =
-        _rotated90deg ? imageInfos!.rawSize.flipped : imageInfos!.rawSize;
+        _rotated90deg ? imageInfos!.cropRectSize.flipped : imageInfos!.cropRectSize;
 
     double w = size.width;
     double h = size.height;
+    print("w: $w, h: $h");
     return SizedBox(
       width: w,
       height: h,

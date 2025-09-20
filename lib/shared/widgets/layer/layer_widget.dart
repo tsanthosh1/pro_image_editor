@@ -35,6 +35,7 @@ class LayerWidget extends StatefulWidget with SimpleConfigsAccess {
     this.onTapDown,
     this.onTapUp,
     this.onTap,
+    this.onSelect,
     this.onEditTap,
     this.onRemoveTap,
     this.highPerformanceMode = false,
@@ -77,6 +78,9 @@ class LayerWidget extends StatefulWidget with SimpleConfigsAccess {
 
   /// Callback when a tap event occurs.
   final Function(Layer)? onTap;
+  
+  /// Callback when the layer is selected.
+  final Function(Layer)? onSelect;
 
   /// Callback for removing the layer.
   final Function()? onRemoveTap;

@@ -123,6 +123,7 @@ class _MainEditorLayersState extends State<MainEditorLayers> {
           layer.id == widget.layerInteractionManager.selectedLayerId
               ? ''
               : layer.id;
+      widget.state.setState(() => {});
       widget.checkInteractiveViewer();
     } else if (layer is TextLayer && layer.interaction.enableEdit) {
       widget.onTextLayerTap(layer);

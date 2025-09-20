@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:pro_image_editor/plugins/rounded_background_text/src/unicodeUtils.dart';
 
 import '/core/mixins/converted_callbacks.dart';
 import '/core/mixins/converted_configs.dart';
@@ -115,6 +116,11 @@ class TextEditorState extends State<TextEditor>
   @override
   void initState() {
     super.initState();
+    if (textEditorConfigs.textControllerListener != null) {
+      textCtrl.addListener(() {
+        textEditorConfigs.textControllerListener!(textCtrl);
+      });
+    }
     _rebuildController = StreamController.broadcast();
     align = textEditorConfigs.initialTextAlign;
     _fontScale = textEditorConfigs.initFontScale;
@@ -134,6 +140,11 @@ class TextEditorState extends State<TextEditor>
   @override
   void dispose() {
     _rebuildController.close();
+    if (textEditorConfigs.textControllerListener != null) {
+      textCtrl.removeListener(() {
+        textEditorConfigs.textControllerListener!(textCtrl);
+      });
+    }
     textCtrl.dispose();
     focusNode.dispose();
     super.dispose();
@@ -149,7 +160,11 @@ class TextEditorState extends State<TextEditor>
   /// Initializes the text editor from the provided text layer data.
   void _initializeFromLayer() {
     if (widget.layer != null) {
-      textCtrl.text = widget.layer!.text;
+      if (widget.layer?.textStyle?.fontFamily?.startsWith('stmzh') == true) {
+        textCtrl.text = stmzhToUnicode(widget.layer!.text);
+      } else {
+        textCtrl.text = widget.layer!.text;
+      }
       align = widget.layer!.align;
       _fontScale = widget.layer!.fontScale;
       backgroundColorMode = widget.layer!.colorMode!;
@@ -312,7 +327,9 @@ class TextEditorState extends State<TextEditor>
     if (textCtrl.text.trim().isNotEmpty) {
       Navigator.of(context).pop(
         TextLayer(
-          text: textCtrl.text.trim(),
+          text: selectedTextStyle.fontFamily?.startsWith('stmzh') == true
+              ? unicodeToStmzh(textCtrl.text.trim())
+              : textCtrl.text.trim(),
           background: _backgroundColor,
           color: _textColor,
           align: align,

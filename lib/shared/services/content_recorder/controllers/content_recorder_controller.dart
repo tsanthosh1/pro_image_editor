@@ -152,6 +152,7 @@ class ContentRecorderController {
     String? id,
   }) async {
     recordReadyHelper = Completer();
+    print("target size: $targetSize");
     recorderStream.add(
       SizedBox(
         width: targetSize?.width,
@@ -167,6 +168,7 @@ class ContentRecorderController {
     if (!recordReadyHelper.isCompleted) {
       await recordReadyHelper.future;
     }
+    print("imageInfos ${imageInfos.cropRectSize}");
     ui.Image? image = await getRawRenderedImage(
       imageInfos: imageInfos,
       useThumbnailSize: false,
@@ -267,25 +269,32 @@ class ContentRecorderController {
       if (originalImageBytes == null) {
         if (isGenerationActive) {
           // Await the image data from the thread.
+          print("one");
           bytes = await backgroundScreenshot.completer.future;
         } else {
           // Capture a new screenshot if the current screenshot is broken or
           // didn't exists.
-          bytes = widget == null
-              ? await _captureImageContent(
+          if (widget == null) {
+            print("two");
+            bytes = await _captureImageContent(
                   id: id,
                   imageInfos: imageInfos,
-                )
-              : await _captureWidget(
+                );
+          } else {
+            print("three");
+            print("targetSize $targetSize");
+            bytes = await _captureWidget(
                   widget,
                   id: id,
                   targetSize: targetSize,
                   imageInfos: imageInfos,
                 );
+          }
         }
       } else {
         // If the user didn't change anything just ensure the output-format
         // is correct.
+        print("four");
         bytes = await convertImageFormat(
           imageInfos: imageInfos,
           imageBytes: originalImageBytes,
@@ -298,6 +307,7 @@ class ContentRecorderController {
     } catch (e) {
       debugPrint(e.toString());
 
+      print("five");
       // Take a new screenshot when something went wrong.
       bytes = widget == null
           ? await _captureImageContent(

@@ -1,4 +1,5 @@
 // Flutter imports:
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 // Project imports:
@@ -46,11 +47,13 @@ class TextEditorConfigs {
     this.initFontScale = 1.0,
     this.maxFontScale = 3.0,
     this.minFontScale = 0.3,
+    this.inputFormatters = const [],
     this.minScale = double.negativeInfinity,
     this.maxScale = double.infinity,
     this.customTextStyles,
     this.defaultTextStyle = const TextStyle(),
     this.initialBackgroundColorMode = LayerBackgroundMode.backgroundAndColor,
+    this.textControllerListener,
     this.safeArea = const EditorSafeArea(),
     this.style = const TextEditorStyle(),
     this.icons = const TextEditorIcons(),
@@ -97,6 +100,9 @@ class TextEditorConfigs {
   /// The initial background color mode for the layer.
   final LayerBackgroundMode initialBackgroundColorMode;
 
+  /// Listener to be invoked when the text is edited.
+  final void Function(TextEditingController controller)? textControllerListener;
+
   /// Allow users to select a different font style
   final List<TextStyle>? customTextStyles;
 
@@ -132,6 +138,8 @@ class TextEditorConfigs {
   /// Style configuration for the text editor.
   final TextEditorStyle style;
 
+  final List<TextInputFormatter> inputFormatters;
+  
   /// Icons used in the text editor.
   final TextEditorIcons icons;
 
@@ -154,6 +162,7 @@ class TextEditorConfigs {
     double? maxFontScale,
     double? minFontScale,
     LayerBackgroundMode? initialBackgroundColorMode,
+    Function(TextEditingController controller)? textControllerListener,
     List<TextStyle>? customTextStyles,
     TextStyle? defaultTextStyle,
     double? minScale,
@@ -162,6 +171,7 @@ class TextEditorConfigs {
     bool? enableAutocorrect,
     EditorSafeArea? safeArea,
     TextEditorStyle? style,
+    List<TextInputFormatter>? inputFormatters,
     TextEditorIcons? icons,
     TextEditorWidgets? widgets,
   }) {
@@ -179,12 +189,15 @@ class TextEditorConfigs {
       minFontScale: minFontScale ?? this.minFontScale,
       initialBackgroundColorMode:
           initialBackgroundColorMode ?? this.initialBackgroundColorMode,
+      textControllerListener:
+          textControllerListener ?? this.textControllerListener,
       customTextStyles: customTextStyles ?? this.customTextStyles,
       defaultTextStyle: defaultTextStyle ?? this.defaultTextStyle,
       minScale: minScale ?? this.minScale,
       maxScale: maxScale ?? this.maxScale,
       enableSuggestions: enableSuggestions ?? this.enableSuggestions,
       enableAutocorrect: enableAutocorrect ?? this.enableAutocorrect,
+      inputFormatters: inputFormatters ?? this.inputFormatters,
       style: style ?? this.style,
       icons: icons ?? this.icons,
       widgets: widgets ?? this.widgets,

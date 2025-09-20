@@ -138,6 +138,7 @@ class TextEditorInput extends StatelessWidget {
         focusNode: focusNode,
         onChanged: callbacks?.handleChanged,
         onEditingComplete: callbacks?.handleEditingComplete,
+        inputFormatters: configs.inputFormatters,
         onSubmitted: callbacks?.handleSubmitted,
         autocorrect: configs.enableAutocorrect,
         enableSuggestions: configs.enableSuggestions,
@@ -163,7 +164,7 @@ class TextEditorInput extends StatelessWidget {
           height: 1.35,
           letterSpacing: 0,
           decoration: TextDecoration.none,
-          shadows: [],
+          shadows: selectedTextStyle.shadows,
         ),
 
         /// If we edit an layer we focus to the textfield after the

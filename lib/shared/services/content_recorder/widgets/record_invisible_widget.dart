@@ -34,6 +34,7 @@ class _RecordInvisibleWidgetState extends State<RecordInvisibleWidget> {
             widget.controller.recordReadyHelper.complete(true);
           }
 
+          
           return Stack(
             children: [
               if (snapshot.data != null)

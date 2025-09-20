@@ -485,6 +485,8 @@ class ProImageEditorState extends State<ProImageEditor>
   /// decoding operation.
   final Completer<bool> _decodeImageCompleter = Completer();
 
+  bool keyboard = false;
+
   @override
   void initState() {
     super.initState();
@@ -767,7 +769,6 @@ class ProImageEditorState extends State<ProImageEditor>
   /// editing state.
   void _updateTempLayer() {
     addHistory();
-    layerInteractionManager.selectedLayerId = '';
     _checkInteractiveViewer();
     _controllers.uiLayerCtrl.add(null);
 
@@ -929,8 +930,27 @@ class ProImageEditorState extends State<ProImageEditor>
   void resetZoom() {
     _interactiveViewer.currentState?.reset();
     _controllers.cropLayerPainterCtrl.add(null);
+    setState(() {});
   }
 
+  void zoomIn([double factor = 1.2]) {
+    _interactiveViewer.currentState?.zoomIn(factor: factor);
+    _controllers.cropLayerPainterCtrl.add(null);
+    setState(() {});
+  }
+
+  void zoomOut([double factor = 0.8]) {
+    _interactiveViewer.currentState?.zoomOut(factor: factor);
+    _controllers.cropLayerPainterCtrl.add(null);
+    setState(() {});
+  }
+
+  void showKeyboard(value) {
+    keyboard = value;
+  }
+  
+  get keyboardVisible => keyboard;
+  
   /// Returns the current scale factor of the image editor.
   double get editorScaleFactor =>
       _interactiveViewer.currentState?.scaleFactor ?? 1.0;
@@ -1074,7 +1094,6 @@ class ProImageEditorState extends State<ProImageEditor>
   /// lines and flags.
   void _onScaleEnd(ScaleEndDetails details) async {
     mainEditorCallbacks?.handleScaleEnd(details);
-
     if (!layerInteractionManager.hoverRemoveBtn && _tempLayer != null) {
       _updateTempLayer();
     }
@@ -1083,6 +1102,9 @@ class ProImageEditorState extends State<ProImageEditor>
     setState(() {});
   }
 
+  void onTextLayerTap(TextLayer layerData) async {
+    _onTextLayerTap(layerData);
+  }
   /// Handles tap events on a text layer.
   ///
   /// This method opens a text editor for the specified text layer and updates
@@ -1129,10 +1151,11 @@ class ProImageEditorState extends State<ProImageEditor>
         ..scale = layerData.scale
         ..customSecondaryColor = layer.customSecondaryColor
         ..rotation = layerData.rotation;
-
+      
       _updateTempLayer();
     }
 
+    // _selectLayerAfterHeroIsDone(activeLayers[i].id);
     setState(() {});
     mainEditorCallbacks?.handleUpdateUI();
   }
@@ -1154,6 +1177,7 @@ class ProImageEditorState extends State<ProImageEditor>
         layerInteraction.initialSelected) {
       /// Skip one frame to ensure captured image in separate thread will not
       /// capture the border.
+      print("selecting layer........");
       Future.delayed(const Duration(milliseconds: 1), () async {
         if (isSubEditorOpen) await _pageOpenCompleter.future;
         WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -2136,7 +2160,9 @@ class ProImageEditorState extends State<ProImageEditor>
           onLongPress: mainEditorCallbacks?.onLongPress,
           onScaleStart: _onScaleStart,
           onScaleUpdate: _onScaleUpdate,
-          onScaleEnd: _onScaleEnd,
+          onScaleEnd: (details) {
+            _onScaleEnd(details);
+          },
           child: mainEditorConfigs.widgets.wrapBody?.call(
                 this,
                 _rebuildController.stream,

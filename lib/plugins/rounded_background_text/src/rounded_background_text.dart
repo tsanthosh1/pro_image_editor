@@ -157,14 +157,15 @@ class RoundedBackgroundText extends StatelessWidget {
     final defaultTextStyle = DefaultTextStyle.of(context);
     final style = text.style ?? defaultTextStyle.style;
 
-    final painter = TextPainter(
-      text: TextSpan(
-        children: [text],
-        style: TextStyle(
+    var merge = TextStyle(
           color: foregroundColor(backgroundColor),
           leadingDistribution: TextLeadingDistribution.proportional,
           fontSize: style.fontSize,
-        ).merge(style),
+        ).merge(style);
+    final painter = TextPainter(
+      text: TextSpan(
+        children: [text],
+        style: merge,
       ),
       textDirection:
           textDirection ?? Directionality.maybeOf(context) ?? TextDirection.ltr,
